@@ -24,7 +24,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/window-ook/claude-code-harness-cheatsheet.git"
+    "url": "https://github.com/faielden/claude-code-harness-cheatsheet.git"
   },
   "main": "./dist/extension.js",
   "activationEvents": [],

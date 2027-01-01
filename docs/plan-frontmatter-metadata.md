@@ -2,7 +2,7 @@
 title: Frontmatter 메타데이터 확장 계획 (author / relates / triggers)
 status: draft
 created: 2026-05-25
-owner: window-ook
+owner: faielden
 ---
 
 # Frontmatter 메타데이터 확장 계획
@@ -40,7 +40,7 @@ author: superpowers(obra)       # 외부 출처 + GitHub 핸들
 author: impeccable(pbakaus)
 author: mattpocock
 author: gstack
-author: window-ook              # 본인 작성
+author: faielden                # 본인 작성
 author: Vercel Engineering      # 조직 단위
 ```
 
@@ -108,7 +108,7 @@ triggers:
   - superpowers 14개: `writing-plans ↔ executing-plans ↔ subagent-driven-development ↔ verification-before-completion ↔ requesting-code-review` 시퀀스, `brainstorming → writing-plans` 등.
   - impeccable 10개 (`craft → shape → polish`, `bolder ↔ quieter` 등).
   - mattpocock 3개, gstack 1개는 상호 또는 워크플로우상 관련 superpowers와 연결.
-  - window-ook 20개: `idea-plan → prd → persona-research`, `sync-dev → my-pr` 등.
+  - faielden 20개: `idea-plan → prd → persona-research`, `sync-dev → my-pr` 등.
   - 양방향 무결성은 lint로 검증 후 누락 보강.
 - A2. **`triggers.keywords` 추출** (반자동)
   - 현재 description 본문에서 따옴표 묶인 한국어/영어 키워드 추출.
@@ -140,7 +140,7 @@ export type HarnessItem = {
 **배치 위치:**
 - **`GroupFilter` 칩 줄에 author 칩을 그대로 섞어 노출** (`webview/src/components/GroupFilter.tsx`).
   - 기존: `[self] [plugin:feature-dev] [plugin:vercel] ...`
-  - 추가 후: `[self] [plugin:feature-dev] [plugin:vercel] ... [author: superpowers(obra)] [author: impeccable(pbakaus)] [author: window-ook] [author: mattpocock] [author: gstack]`
+  - 추가 후: `[self] [plugin:feature-dev] [plugin:vercel] ... [author: superpowers(obra)] [author: impeccable(pbakaus)] [author: faielden] [author: mattpocock] [author: gstack]`
   - 모드 토글은 **추가하지 않는다** — source 칩과 author 칩이 의미적으로 같은 차원("이 항목의 출처를 무엇으로 식별할지")이므로 한 줄에 평면적으로 둠.
   - 칩 라벨 prefix(`author:`)로 두 종류를 시각 구분. author 칩은 색상 토큰으로 한 번 더 구분.
 - **Matrix 셀 내부 그룹 헤더 변경 없음**. 기존 namespace 그룹핑 유지.
@@ -208,19 +208,19 @@ GroupFilter 안의 칩 한 줄 (확대):
 │ source/author:                                                    │
 │   [self] [plugin:feature-dev] [plugin:vercel] ...                 │
 │   [author: superpowers(obra)] [author: impeccable(pbakaus)]       │  ← NEW
-│   [author: window-ook] [author: mattpocock] [author: gstack]      │  ← NEW
+│   [author: faielden] [author: mattpocock] [author: gstack]        │  ← NEW
 └───────────────────────────────────────────────────────────────────┘
 
 Matrix 본체:
 ┌─ user.skills ─────────────────┐ ┌─ user.commands ────────┐ ┌─ user.agents ──┐
-│ ▼ superpowers      [14]       │ │ ▼ window-ook    [22]   │ │ ▼ feature-dev  │
+│ ▼ superpowers      [14]       │ │ ▼ faielden      [22]   │ │ ▼ feature-dev  │
 │   • brainstorming             │ │   • my-pr              │ │   • code-arch  │
 │   • writing-plans             │ │   • my-gmcm            │ │   ...          │
 │   ...                         │ │   ...                  │ │                │
 │ ▼ impeccable       [10]       │ │                        │ │                │
 │   • shape                     │ │                        │ │                │
 │   ...                         │ │                        │ │                │
-│ ▼ window-ook       [20]       │ │                        │ │                │
+│ ▼ faielden         [20]       │ │                        │ │                │
 │   • prd                       │ │                        │ │                │
 └───────────────────────────────┘ └────────────────────────┘ └────────────────┘
 ```
